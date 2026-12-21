@@ -28,7 +28,7 @@ description: "Madhu Gokul: essays and principles, organised by what you are carr
     {% if item.image %}<span class="margin-row-img"><img src="{{ item.image }}" alt="{{ item.image_alt | escape }}" loading="lazy"></span>{% endif %}
     <span class="margin-row-text">
       <span class="kind">{{ t.name | default: "Essay" }}</span>
-      <span class="margin-row-title">{{ item.title }}</span>
+      {% assign words = item.title | split: " " %}<span class="margin-row-title">{% for word in words %}{% if forloop.last %}<span class="feeling">{{ word }}</span>{% else %}{{ word }} {% endif %}{% endfor %}</span>
       {% if item.lede %}<span class="margin-row-lede">{{ item.lede }}</span>{% endif %}
     </span>
   </a>

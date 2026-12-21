@@ -1,9 +1,14 @@
 ---
-layout: page
+layout: default
 title: Essays
 permalink: /essays/
 lede: "Longer writing, when a thought needs room."
 ---
+<section class="page">
+  <p class="kicker">Essays</p>
+  <h1>Essays</h1>
+  <p class="lede">Longer writing, when a thought needs room.</p>
+</section>
 {% assign items = site.posts %}
 {% if items.size > 0 %}
 <div class="begin">
@@ -13,7 +18,7 @@ lede: "Longer writing, when a thought needs room."
     {% if item.image %}<span class="margin-row-img"><img src="{{ item.image }}" alt="{{ item.image_alt | escape }}" loading="lazy"></span>{% endif %}
     <span class="margin-row-text">
       <span class="kind">{{ t.name | default: "Essay" }}{% if item.date %} · {{ item.date | date: "%-d %B %Y" }}{% endif %}</span>
-      <span class="margin-row-title">{{ item.title }}</span>
+      {% assign words = item.title | split: " " %}<span class="margin-row-title">{% for word in words %}{% if forloop.last %}<span class="feeling">{{ word }}</span>{% else %}{{ word }} {% endif %}{% endfor %}</span>
       {% if item.lede %}<span class="margin-row-lede">{{ item.lede }}</span>{% endif %}
     </span>
   </a>

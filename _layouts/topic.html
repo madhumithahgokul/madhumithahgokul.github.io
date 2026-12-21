@@ -4,7 +4,7 @@ layout: default
 {% assign topic = site.data.topics | where: "slug", page.topic | first %}
 <section class="topic-hero">
   <p class="kicker">Principles</p>
-  <h1>{{ topic.name }}</h1>
+  <h1><span class="feeling">{{ topic.name }}</span></h1>
   <p class="lede">{{ topic.line }}</p>
 </section>
 <section class="listing">

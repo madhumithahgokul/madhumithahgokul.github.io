@@ -2,20 +2,21 @@
 layout: default
 ---
 <article class="margin-reading">
+  <div class="margin-text">
+    <p class="kicker">Essay{% if page.topic %} · {% assign t = site.data.topics | where: "slug", page.topic | first %}<a href="{{ '/principles/' | append: page.topic | append: '/' | relative_url }}">{{ t.name | default: page.topic }}</a>{% endif %}</p>
+    {% assign words = page.title | split: " " %}
+    {% if words.size > 1 %}<h1>{% for word in words %}{% if forloop.last %}<span class="feeling">{{ word }}</span>{% else %}{{ word }} {% endif %}{% endfor %}</h1>{% else %}<h1><span class="feeling">{{ page.title }}</span></h1>{% endif %}
+    {% if page.lede %}<p class="lede">{{ page.lede }}</p>{% endif %}
+    {% if page.date %}<p class="date">{{ page.date | date: "%-d %B %Y" }}</p>{% endif %}
+    <div class="prose">
+    {{ content }}
+    </div>
+    <p class="back"><a href="{{ '/' | relative_url }}">← Back to the beginning</a></p>
+  </div>
   {% if page.image %}
   <figure class="margin-figure">
     <img src="{{ page.image }}" alt="{{ page.image_alt | escape }}">
     {% if page.image_credit %}<figcaption>Photo: <a href="{{ page.image_credit_url }}" rel="noopener" target="_blank">{{ page.image_credit }}</a> · Pexels</figcaption>{% endif %}
   </figure>
   {% endif %}
-  <div class="margin-text">
-    <p class="kicker">Essay{% if page.topic %} · {% assign t = site.data.topics | where: "slug", page.topic | first %}<a href="{{ '/principles/' | append: page.topic | append: '/' | relative_url }}">{{ t.name | default: page.topic }}</a>{% endif %}</p>
-    <h1>{{ page.title }}</h1>
-    {% if page.date %}<p class="date">{{ page.date | date: "%-d %B %Y" }}</p>{% endif %}
-    {% if page.lede %}<p class="lede">{{ page.lede }}</p>{% endif %}
-    <div class="prose">
-    {{ content }}
-    </div>
-    <p class="back"><a href="{{ '/' | relative_url }}">← Back to the universe</a></p>
-  </div>
 </article>
