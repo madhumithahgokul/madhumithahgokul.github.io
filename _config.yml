@@ -16,14 +16,38 @@ collections:
   experiences:
     output: true
     permalink: /experiences/:path/
+# Site taken offline at Madhu's request on 2026-12-21. All content is
+# unpublished and excluded from the build. Nothing was deleted. To restore,
+# revert this file, index.html and 404.html to the versions in commit
+# 3ab5f9438d9a9eb1da57a7e195a0631b1ee25c92 (backups also kept locally in
+# workspace/madhugokul-content/offline-backup-2026-12-21/).
 defaults:
   - scope: { path: "", type: "posts" }
-    values: { layout: "essay" }
+    values: { layout: "essay", published: false }
   - scope: { path: "", type: "principles" }
-    values: { layout: "principle" }
+    values: { layout: "principle", published: false }
   - scope: { path: "", type: "thoughts" }
-    values: { layout: "thought" }
+    values: { layout: "thought", published: false }
   - scope: { path: "", type: "experiences" }
-    values: { layout: "experience" }
+    values: { layout: "experience", published: false }
+  - scope: { path: "", type: "pages" }
+    values: { published: false }
 exclude:
   - README.md
+  - _posts
+  - _principles
+  - _thoughts
+  - _experiences
+  - _data
+  - _layouts
+  - assets
+  - topics
+  - projects
+  - images
+  - js
+  - about.html
+  - essays.html
+  - experiences.html
+  - principles.html
+  - quotes.html
+  - thought-process.html
