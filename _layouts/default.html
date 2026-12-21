@@ -7,7 +7,7 @@
 <meta name="description" content="{{ page.description | default: site.description | escape }}">
 <link rel="canonical" href="{{ page.url | absolute_url }}">
 <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
-<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v=3">
 {% assign topic = site.data.topics | where: "slug", page.topic | first %}
 {% if topic %}<style>:root{--accent:{{ topic.color }};--wash:{{ topic.wash }}}</style>{% endif %}
 </head>
