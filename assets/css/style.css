@@ -113,3 +113,38 @@ h2{font-size:1.7rem;margin-top:3rem}
   .also span{display:block;min-width:0;margin-bottom:.2rem}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+/* Clean arrival + The Margin */
+.arrival{padding:16vh 0 8vh;max-width:46rem}
+.arrival h1{font-size:clamp(2.4rem,6vw,4rem);margin-bottom:2.2rem}
+.begin{margin:6rem 0 0}
+.margin-row{display:grid;grid-template-columns:minmax(140px,240px) 1fr;gap:2.2rem;align-items:center;
+  padding:2.2rem 0;border-top:1px solid var(--line);text-decoration:none}
+.margin-row:hover .margin-row-title{color:var(--row)}
+.margin-row-img{display:block;overflow:hidden;border-radius:3px}
+.margin-row-img img{width:100%;height:300px;object-fit:cover;display:block;filter:saturate(.72) contrast(.96)}
+.margin-row .kind{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--row);display:block;margin-bottom:.5rem}
+.margin-row-title{font-family:var(--serif);font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.15;display:block;transition:color .3s}
+.margin-row-lede{display:block;color:var(--muted);margin-top:.6rem;max-width:30rem}
+.quiet-nav{display:flex;flex-wrap:wrap;gap:1.6rem;margin:5rem 0 0;padding-top:2rem;border-top:1px solid var(--line);
+  font-size:.86rem;letter-spacing:.06em;text-transform:uppercase}
+.quiet-nav a{color:var(--muted);text-decoration:none}.quiet-nav a:hover{color:var(--accent)}
+.margin-reading{display:grid;grid-template-columns:minmax(220px,340px) minmax(0,40rem);gap:3.5rem;
+  padding-top:3.5rem;align-items:start}
+.margin-figure{margin:0;position:sticky;top:2rem}
+.margin-figure img{width:100%;height:min(78vh,720px);object-fit:cover;display:block;border-radius:3px;
+  filter:saturate(.72) contrast(.96)}
+.margin-figure figcaption{color:var(--faint);font-size:.8rem;margin-top:.6rem}
+.margin-figure figcaption a{color:var(--faint)}
+.margin-text{min-width:0}
+.poem{font-family:var(--serif);font-style:italic;font-size:1.15rem;line-height:1.9;color:#4c4741;
+  border-left:3px solid var(--accent);padding-left:1.4rem;margin:2.5rem 0}
+.ig-note{color:var(--muted);max-width:34rem;margin-top:2.5rem}
+@media (max-width:760px){
+  .arrival{padding:10vh 0 5vh}
+  .margin-row{grid-template-columns:110px 1fr;gap:1.3rem;padding:1.6rem 0}
+  .margin-row-img img{height:170px}
+  .margin-reading{grid-template-columns:1fr;gap:2rem;padding-top:2rem}
+  .margin-figure{position:static}
+  .margin-figure img{height:46vh}
+}

@@ -30,7 +30,7 @@
     mark(null);
   }
   function apply(slug, remember) {
-    if (slug === "browsing") { clearMood(); document.getElementById("orbit").scrollIntoView({ behavior: "smooth" }); return; }
+    if (slug === "browsing") { clearMood(); document.getElementById("begin").scrollIntoView({ behavior: "smooth" }); return; }
     var topic = topicBySlug(slug);
     if (!topic) return;
     if (remember) { try { localStorage.setItem(KEY, slug); } catch (e) {} }
@@ -40,7 +40,7 @@
     mark(slug);
     var mine = items.filter(function (i) { return i.topic === slug; })
       .sort(function (a, b) { return (ORDER[a.kind] || 9) - (ORDER[b.kind] || 9); });
-    headingEl.textContent = "Arriving with " + topic.name.toLowerCase() + " — begin here";
+    headingEl.textContent = topic.name;
     listEl.innerHTML = "";
     if (!mine.length) {
       var li = document.createElement("li");

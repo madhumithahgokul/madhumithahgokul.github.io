@@ -1,16 +1,9 @@
 ---
 layout: default
-description: "Madhu Gokul — a personal universe of essays, thought process, principles, quotes and experiences."
+description: "Madhu Gokul — essays and principles, organised by what you are carrying."
 ---
-<section class="hero">
-  <p class="kicker">A personal universe</p>
-  <h1>Welcome to my universe.</h1>
-  <p class="lede">Essays, thought process, and principles I have earned — organised not by date, but by what you might be carrying when you arrive.</p>
-</section>
-
-<section class="mood" id="mood" aria-labelledby="mood-title">
-  <h2 id="mood-title">How are you arriving today?</h2>
-  <p>Choose what feels closest. The universe will rearrange itself around it. No account, nothing leaves your device — and you can change your mind anytime.</p>
+<section class="arrival" id="mood" aria-labelledby="mood-title">
+  <h1 id="mood-title">How are you arriving today?</h1>
   <div class="mood-choices" id="mood-choices">
     {% for topic in site.data.topics %}
     <button type="button" data-mood="{{ topic.slug }}" aria-pressed="false" style="--dot:{{ topic.color }}">{{ topic.name }}</button>
@@ -18,7 +11,6 @@ description: "Madhu Gokul — a personal universe of essays, thought process, pr
     <button type="button" data-mood="browsing" aria-pressed="false" style="--dot:#c9c2b4">Just browsing</button>
   </div>
   <p class="mood-actions" id="mood-actions" hidden>
-    Remembered on this device only.
     <button type="button" id="mood-change">Choose differently</button> ·
     <button type="button" id="mood-clear">Forget my choice</button>
   </p>
@@ -29,13 +21,28 @@ description: "Madhu Gokul — a personal universe of essays, thought process, pr
   <ul class="result-list" id="mood-list"></ul>
 </section>
 
-<nav class="orbit" id="orbit" aria-label="Explore the universe">
-  <a href="{{ '/essays/' | relative_url }}"><h3>Essays</h3><p>Longer writing, when a thought needs room to unfold.</p></a>
-  <a href="{{ '/thought-process/' | relative_url }}"><h3>Thought Process</h3><p>How I work through emotional situations, step by step.</p></a>
-  <a href="{{ '/principles/' | relative_url }}"><h3>Principles</h3><p>What I have learned, organised by anger, grief, chronic pain — and whatever comes next.</p></a>
-  <a href="{{ '/quotes/' | relative_url }}"><h3>Quotes</h3><p>Words by others that stayed with me.</p></a>
-  <a href="{{ '/experiences/' | relative_url }}"><h3>Experiences</h3><p>Moments lived, and what they left behind.</p></a>
-  <a href="{{ '/about/' | relative_url }}"><h3>About</h3><p>Who is writing, and why this universe exists.</p></a>
+<section class="begin" id="begin" aria-label="Begin reading">
+  {% for item in site.posts limit: 2 %}
+  {% assign t = site.data.topics | where: "slug", item.topic | first %}
+  <a class="margin-row" href="{{ item.url | relative_url }}" style="--row:{{ t.color | default: '#9a8a68' }}">
+    {% if item.image %}<span class="margin-row-img"><img src="{{ item.image }}" alt="{{ item.image_alt | escape }}" loading="lazy"></span>{% endif %}
+    <span class="margin-row-text">
+      <span class="kind">{{ t.name | default: "Essay" }}</span>
+      <span class="margin-row-title">{{ item.title }}</span>
+      {% if item.lede %}<span class="margin-row-lede">{{ item.lede }}</span>{% endif %}
+    </span>
+  </a>
+  {% endfor %}
+</section>
+
+<nav class="quiet-nav" aria-label="Explore">
+  <a href="{{ '/essays/' | relative_url }}">Essays</a>
+  <a href="{{ '/principles/' | relative_url }}">Principles</a>
+  <a href="{{ '/thought-process/' | relative_url }}">Thought Process</a>
+  <a href="{{ '/quotes/' | relative_url }}">Quotes</a>
+  <a href="{{ '/experiences/' | relative_url }}">Experiences</a>
+  <a href="{{ '/about/' | relative_url }}">About</a>
+  <a href="https://www.instagram.com/fire.and.phoenix/" rel="me noopener" target="_blank">Instagram</a>
 </nav>
 
 <script type="application/json" id="topics-data">{{ site.data.topics | jsonify }}</script>

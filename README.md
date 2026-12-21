@@ -22,7 +22,9 @@ Front matter for every piece:
 ```yaml
 ---
 title: "Title"
-topic: grief        # anger | grief | chronic-pain (optional; drives colour + mood picker)
+topic: grief        # anger | grief | chronic-pain | resilience | acceptance (optional; drives colour + mood picker)
+image: "https://…"  # optional Margin side image (licensed, muted, matched to text)
+image_alt: "…"      # image_credit / image_credit_url for attribution
 lede: "One quiet line shown in listings."
 date: 2026-12-20    # essays / thoughts / experiences
 order: 1            # principles only: position within the topic room

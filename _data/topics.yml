@@ -16,3 +16,13 @@
   color: "#7c8a72"
   wash: "#eff2ec"
   line: "For living inside a body that asks for a different kind of day."
+- slug: resilience
+  name: Resilience
+  color: "#a98a5f"
+  wash: "#f5efe4"
+  line: "For the days when staying is the bravest thing you do."
+- slug: acceptance
+  name: Acceptance
+  color: "#8a7f96"
+  wash: "#f0edf3"
+  line: "For facing what is, so it can finally change."
