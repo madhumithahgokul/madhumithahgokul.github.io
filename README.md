@@ -37,7 +37,7 @@ Unpublished format examples live in `_principles/_example.md`,
 
 ## Topics & colours
 
-Defined in `_data/topics.yml` — one quiet, desaturated colour per emotion.
+Defined in `_data/topics.yml`: one quiet, desaturated colour per emotion.
 Add a topic there, plus a page in `topics/<slug>.md`, and it appears in
 the mood picker and Principles index automatically.
 

@@ -1,6 +1,6 @@
 ---
 layout: topic
-title: "Anger — Principles"
+title: "Anger: Principles"
 topic: anger
 permalink: /principles/anger/
 ---

@@ -1,6 +1,6 @@
 ---
 layout: topic
-title: "Resilience — Principles"
+title: "Resilience: Principles"
 topic: resilience
 permalink: /principles/resilience/
 ---

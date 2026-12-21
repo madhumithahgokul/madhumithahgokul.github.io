@@ -1,6 +1,6 @@
 ---
 layout: topic
-title: "Grief — Principles"
+title: "Grief: Principles"
 topic: grief
 permalink: /principles/grief/
 ---
