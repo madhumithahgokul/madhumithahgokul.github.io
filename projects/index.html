@@ -1,47 +1,11 @@
 ---
 layout: default
-title: Stay Tuned
-subtitle: Under construction, so laters, baby!
-description: 
-featured_image: /images/paint.jpg
+title: "Begin again"
+permalink: /projects/
 ---
-
-<section class="intro">
-
-	<div class="wrap">
-
-		<h1>{{ page.title }}</h1>
-		<p>{{ page.subtitle }}</p>
-
-	</div>
-
-</section>
-
-<section class="portfolio">
-
-	<div class="wrap">
-
-		{% for project in site.projects reversed %}
-
-		<div class="portfolio-item">
-
-			<a class="portfolio-item__link" href="{{ project.url | relative_url }}">
-
-				<div class="portfolio-item__image" style="background-image: url({{ project.featured_image | relative_url }});"></div>
-
-				<div class="portfolio-item__content">
-					<div class="portfolio-item__info">
-						<h2 class="portfolio-item__title">{{ project.title }}</h2>
-						<p class="portfolio-item__subtitle">{{ project.subtitle }}</p>
-					</div>
-				</div>
-
-			</a>
-
-		</div>
-
-		{% endfor %}
-
-	</div>
-
+<section class="hero">
+  <p class="kicker">A blank slate</p>
+  <h1>This page belonged to an earlier chapter.</h1>
+  <p class="lede">The universe has begun again.</p>
+  <p><a href="{{ '/' | relative_url }}">← Return to the beginning</a></p>
 </section>
