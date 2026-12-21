@@ -1,0 +1,6 @@
+# Quotes Madhu shares, published from chat. Format:
+# - text: "The quote itself."
+#   source: "Who said it (optional)"
+#   topic: grief        # anger | grief | chronic-pain (optional)
+#   note: "Why it stayed with me (optional)"
+[]

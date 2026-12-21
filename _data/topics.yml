@@ -1,0 +1,18 @@
+# The emotions/topics of this universe. Add a topic here and it appears
+# in the mood picker and Principles index automatically.
+# color: a quiet, desaturated accent. wash: its palest tint for backgrounds.
+- slug: anger
+  name: Anger
+  color: "#a9765f"
+  wash: "#f6ede8"
+  line: "For when something in you is burning, and you want to hear what it is protecting."
+- slug: grief
+  name: Grief
+  color: "#6e7f8f"
+  wash: "#edf0f3"
+  line: "For carrying what is gone, at whatever pace carrying allows."
+- slug: chronic-pain
+  name: Chronic Pain
+  color: "#7c8a72"
+  wash: "#eff2ec"
+  line: "For living inside a body that asks for a different kind of day."

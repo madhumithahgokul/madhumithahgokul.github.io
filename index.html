@@ -1,55 +1,60 @@
 ---
 layout: default
-title: A Journal
-description: A window to some honest expression and to my voice, which I hope for it to be a happy one. At least for the most parts.
-featured_image: /images/dp.jpg
+title: ""
+description: "Madhu Gokul — a personal universe of essays, thought process, principles, quotes and experiences."
 ---
-
-<section class="blog single">
-
-	<div class="wrap">
-
-		{% for post in paginator.posts %}
-
-		<article class="blog-post">
-
-			<div class="blog-post__header">
-				<h2 class="blog-post__title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
-				<p class="blog-post__subtitle">{{ post.date | date_to_long_string }}</p>
-			</div>
-
-			{% if post.featured_image %}
-			<a href="{{ post.url | relative_url }}" class="blog-post__image" style="background-image: url({{ post.featured_image | relative_url }});"></a>
-			{% endif %}
-
-			<div class="blog-post__content">
-				<p>{{ post.excerpt }}</p>
-				<p><a href="{{ post.url | relative_url }}" class="button">Read More</a>
-			</div>
-
-		</article>
-
-		{% endfor %}
-
-	</div>
-
+<section class="hero">
+  <p class="kicker">A personal universe</p>
+  <h1>Welcome to my universe.</h1>
+  <p class="lede">Essays, thought process, and principles I have earned — organised not by date, but by what you might be carrying when you arrive.</p>
 </section>
 
-{% if paginator.total_pages > 1 %}
-
-<section class="pagination">
-
-	{% if paginator.previous_page %}
-	<div class="pagination__prev">
-		<a href="{{ paginator.previous_page_path | relative_url }}" class="button button--large"><i class="fa fa-angle-left" aria-hidden="true"></i> <span>Newer Posts</span></a>
-	</div>
-	{% endif %}
-	{% if paginator.next_page %}
-	<div class="pagination__next">
-		<a href="{{ paginator.next_page_path | relative_url }}" class="button button--large"><span>Older Posts</span> <i class="fa fa-angle-right" aria-hidden="true"></i></a>
-	</div>
-	{% endif %}
-
+<section class="mood" id="mood" aria-labelledby="mood-title">
+  <h2 id="mood-title">How are you arriving today?</h2>
+  <p>Choose what feels closest. The universe will rearrange itself around it. No account, nothing leaves your device — and you can change your mind anytime.</p>
+  <div class="mood-choices" id="mood-choices">
+    {% for topic in site.data.topics %}
+    <button type="button" data-mood="{{ topic.slug }}" aria-pressed="false" style="--dot:{{ topic.color }}">{{ topic.name }}</button>
+    {% endfor %}
+    <button type="button" data-mood="browsing" aria-pressed="false" style="--dot:#c9c2b4">Just browsing</button>
+  </div>
+  <p class="mood-actions" id="mood-actions" hidden>
+    Remembered on this device only.
+    <button type="button" id="mood-change">Choose differently</button> ·
+    <button type="button" id="mood-clear">Forget my choice</button>
+  </p>
 </section>
 
-{% endif %}
+<section id="mood-results" hidden aria-live="polite">
+  <h2 id="mood-heading"></h2>
+  <ul class="result-list" id="mood-list"></ul>
+</section>
+
+<nav class="orbit" id="orbit" aria-label="Explore the universe">
+  <a href="{{ '/essays/' | relative_url }}"><h3>Essays</h3><p>Longer writing, when a thought needs room to unfold.</p></a>
+  <a href="{{ '/thought-process/' | relative_url }}"><h3>Thought Process</h3><p>How I work through emotional situations, step by step.</p></a>
+  <a href="{{ '/principles/' | relative_url }}"><h3>Principles</h3><p>What I have learned, organised by anger, grief, chronic pain — and whatever comes next.</p></a>
+  <a href="{{ '/quotes/' | relative_url }}"><h3>Quotes</h3><p>Words by others that stayed with me.</p></a>
+  <a href="{{ '/experiences/' | relative_url }}"><h3>Experiences</h3><p>Moments lived, and what they left behind.</p></a>
+  <a href="{{ '/about/' | relative_url }}"><h3>About</h3><p>Who is writing, and why this universe exists.</p></a>
+</nav>
+
+<script type="application/json" id="topics-data">{{ site.data.topics | jsonify }}</script>
+<script type="application/json" id="universe-data">[
+{%- assign first = true -%}
+{%- for item in site.principles -%}
+{%- unless first %},{% endunless -%}{"kind":"Principle","title":{{ item.title | jsonify }},"url":{{ item.url | relative_url | jsonify }},"topic":{{ item.topic | jsonify }},"lede":{{ item.lede | default: "" | jsonify }}}{%- assign first = false -%}
+{%- endfor -%}
+{%- for item in site.thoughts -%}
+{%- unless first %},{% endunless -%}{"kind":"Thought process","title":{{ item.title | jsonify }},"url":{{ item.url | relative_url | jsonify }},"topic":{{ item.topic | jsonify }},"lede":{{ item.lede | default: "" | jsonify }}}{%- assign first = false -%}
+{%- endfor -%}
+{%- for q in site.data.quotes -%}
+{%- unless first %},{% endunless -%}{"kind":"Quote","title":{{ q.text | jsonify }},"url":"/quotes/","topic":{{ q.topic | jsonify }},"lede":{{ q.source | default: "" | jsonify }}}{%- assign first = false -%}
+{%- endfor -%}
+{%- for item in site.posts -%}
+{%- unless first %},{% endunless -%}{"kind":"Essay","title":{{ item.title | jsonify }},"url":{{ item.url | relative_url | jsonify }},"topic":{{ item.topic | jsonify }},"lede":{{ item.lede | default: "" | jsonify }}}{%- assign first = false -%}
+{%- endfor -%}
+{%- for item in site.experiences -%}
+{%- unless first %},{% endunless -%}{"kind":"Experience","title":{{ item.title | jsonify }},"url":{{ item.url | relative_url | jsonify }},"topic":{{ item.topic | jsonify }},"lede":{{ item.lede | default: "" | jsonify }}}{%- assign first = false -%}
+{%- endfor -%}
+]</script>

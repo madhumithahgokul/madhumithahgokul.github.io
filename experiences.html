@@ -1,0 +1,20 @@
+---
+layout: page
+title: Experiences
+permalink: /experiences/
+lede: "Moments lived, and what they left behind."
+---
+{% assign items = site.experiences %}
+{% if items.size > 0 %}
+<ul class="entries">
+  {% for item in items %}
+  <li>
+    <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
+    {% if item.lede %}<span>{{ item.lede }}</span>{% endif %}
+    {% if item.date %}<time>{{ item.date | date: "%-d %B %Y" }}</time>{% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="empty">Experiences will be gathered here as Madhu shares them.</p>
+{% endif %}

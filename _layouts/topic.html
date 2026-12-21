@@ -1,0 +1,32 @@
+---
+layout: default
+---
+{% assign topic = site.data.topics | where: "slug", page.topic | first %}
+<section class="topic-hero">
+  <p class="kicker">Principles</p>
+  <h1>{{ topic.name }}</h1>
+  <p class="lede">{{ topic.line }}</p>
+</section>
+<section class="listing">
+  {% assign items = site.principles | where: "topic", page.topic | sort: "order" %}
+  {% if items.size > 0 %}
+  <ol class="principles">
+    {% for item in items %}
+    <li><a href="{{ item.url | relative_url }}">{{ item.title }}</a>{% if item.lede %}<span>{{ item.lede }}</span>{% endif %}</li>
+    {% endfor %}
+  </ol>
+  {% else %}
+  <p class="empty">This room is being prepared. Madhu's principles on {{ topic.name | downcase }} will live here, in her own words, as she shares them.</p>
+  {% endif %}
+  {% assign thoughts = site.thoughts | where: "topic", page.topic %}
+  {% assign essays = site.posts | where: "topic", page.topic %}
+  {% assign quotes = site.data.quotes | where: "topic", page.topic %}
+  {% if thoughts.size > 0 or essays.size > 0 or quotes.size > 0 %}
+  <h2>Also here</h2>
+  <ul class="also">
+    {% for item in thoughts %}<li><span>Thought process</span><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>{% endfor %}
+    {% for item in essays %}<li><span>Essay</span><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>{% endfor %}
+    {% for q in quotes %}<li><span>Quote</span><em>“{{ q.text }}”</em></li>{% endfor %}
+  </ul>
+  {% endif %}
+</section>

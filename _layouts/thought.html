@@ -1,0 +1,13 @@
+---
+layout: default
+---
+<article class="reading">
+  <p class="kicker">Thought Process{% if page.topic %} · {% assign t = site.data.topics | where: "slug", page.topic | first %}<a href="{{ '/principles/' | append: page.topic | append: '/' | relative_url }}">{{ t.name | default: page.topic }}</a>{% endif %}</p>
+  <h1>{{ page.title }}</h1>
+  {% if page.date %}<p class="date">{{ page.date | date: "%-d %B %Y" }}</p>{% endif %}
+  {% if page.lede %}<p class="lede">{{ page.lede }}</p>{% endif %}
+  <div class="prose">
+  {{ content }}
+  </div>
+  <p class="back"><a href="{{ '/' | relative_url }}">← Back to the universe</a></p>
+</article>

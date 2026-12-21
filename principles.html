@@ -1,0 +1,16 @@
+---
+layout: page
+title: Principles
+permalink: /principles/
+lede: "What I have learned, organised by what you might be carrying."
+---
+<div class="topics-grid">
+  {% for topic in site.data.topics %}
+  <a class="topic-card" href="{{ '/principles/' | append: topic.slug | append: '/' | relative_url }}"
+     style="--card:{{ topic.color }};--card-wash:{{ topic.wash }}">
+    <h3>{{ topic.name }}</h3>
+    <p>{{ topic.line }}</p>
+  </a>
+  {% endfor %}
+</div>
+<p class="empty">Each room fills as Madhu shares her principles — earned, not borrowed.</p>
