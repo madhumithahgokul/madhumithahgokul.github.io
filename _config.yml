@@ -1,37 +1,13 @@
 title: Madhu Gokul
-description: "A personal universe: essays, thought process, principles, quotes and experiences."
+description: "Reflection, Fragments, Diary, Notes to self."
 url: "https://madhugokul.com"
 baseurl: ""
 lang: en
 author: Madhu Gokul
 markdown: kramdown
-permalink: /essays/:title/
-collections:
-  principles:
-    output: true
-    permalink: /principles/:path/
-  thoughts:
-    output: true
-    permalink: /thought-process/:path/
-  experiences:
-    output: true
-    permalink: /experiences/:path/
-# Site taken offline at Madhu's request on 2026-12-21. All content is
-# unpublished and excluded from the build. Nothing was deleted. To restore,
-# revert this file, index.html and 404.html to the versions in commit
-# 3ab5f9438d9a9eb1da57a7e195a0631b1ee25c92 (backups also kept locally in
-# workspace/madhugokul-content/offline-backup-2026-12-21/).
-defaults:
-  - scope: { path: "", type: "posts" }
-    values: { layout: "essay", published: false }
-  - scope: { path: "", type: "principles" }
-    values: { layout: "principle", published: false }
-  - scope: { path: "", type: "thoughts" }
-    values: { layout: "thought", published: false }
-  - scope: { path: "", type: "experiences" }
-    values: { layout: "experience", published: false }
-  - scope: { path: "", type: "pages" }
-    values: { published: false }
+# Blog published without a landing page at Madhu's request on 2026-12-23.
+# Plain static HTML pages; old Margin/mood collections stay in the repo
+# but are excluded from the build. Nothing was deleted.
 exclude:
   - README.md
   - _posts
@@ -40,14 +16,7 @@ exclude:
   - _experiences
   - _data
   - _layouts
-  - assets
   - topics
-  - projects
   - images
   - js
-  - about.html
-  - essays.html
-  - experiences.html
-  - principles.html
-  - quotes.html
-  - thought-process.html
+  - assets/js
