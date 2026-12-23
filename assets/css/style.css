@@ -17,8 +17,9 @@ h1{font-size:clamp(44px,6.4vw,88px);font-weight:300;line-height:1.04;margin:0 0 
 .callout-label{font-family:Archivo,sans-serif;font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:#7a3b2e;margin-bottom:14px}
 .callout p{font-size:clamp(28px,4vw,40px);line-height:1.35;font-style:italic;margin:0;color:#3a2f26}
 .poem{font-style:italic;font-size:23px;line-height:1.9;color:#4a3f33;margin:64px 0;padding:44px 0;border-top:1px solid #d8cfbf;border-bottom:1px solid #d8cfbf}
-.sign{margin-top:auto;padding-top:10vh;text-align:center;font-family:Archivo,sans-serif;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#8a7d68}
-@media(max-width:720px){.page{padding-top:calc(64px + 5vh)}}
+.like{margin:72px auto 0;text-align:center}.like button{width:56px;height:56px;border-radius:50%;border:1px solid #d8cfbf;background:transparent;cursor:pointer;display:grid;place-items:center;-webkit-tap-highlight-color:transparent;transition:border-color .3s,background .3s}.like button:hover{border-color:#7a3b2e}.like svg{width:22px;height:22px;fill:none;stroke:#7a3b2e;stroke-width:1.5;stroke-linejoin:round}.like.liked button{border-color:#c9a96f;background:rgba(201,169,111,.12);cursor:default}.like.liked svg{fill:#c9a96f;stroke:#7a3b2e}.like-count{display:block;margin-top:10px;font-family:Archivo,sans-serif;font-size:11px;letter-spacing:.24em;color:#8a7d68;min-height:14px}
+.sign{margin-top:auto;padding-top:56px;text-align:center;font-family:Archivo,sans-serif;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#8a7d68}
 .home{position:fixed;left:22px;top:20px;z-index:999;width:44px;height:44px;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent;border:1px solid #c9b896;border-radius:50%;display:grid;place-items:center;background:rgba(248,244,236,.72);backdrop-filter:blur(6px)}
 .home svg{width:19px;height:19px;pointer-events:none;stroke:#7a3b2e;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .home:hover{border-color:#7a3b2e}
+@media(max-width:720px){.page{padding-top:calc(64px + 5vh)}}
